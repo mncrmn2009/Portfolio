@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <header class="header">
+        <nav class="header__nav">
+            <button class="header__menu-toggle" aria-label="Abrir menú de navegación">
+                <i class="fas fa-bars"></i> 
+            </button>
+            <ul class="header__lista">
+                <li class="header__item"><a href="#sobre-mi" class="header__link">Sobre&nbsp;mí</a></li>
+                <li class="header__item"><a href="#cursos" class="header__link">Cursos</a></li>
+                <li class="header__item"><a href="#titulos" class="header__link">Títulos</a></li>
+                <li class="header__item"><a href="#experiencia" class="header__link">Experiencia</a></li>
+                <li class="header__item"><a href="#contacto" class="header__link">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="home" class="home">
+            <div class="home__contenido">
+                <h1 class="home__titulo">Marcos Nicolás Castro</h1>
+                <h3 class="home__subtitulo">Técnico Universitario en Programación</h3>
+
+                <div class="home__layout-principal"> 
+                    <div class="home__lateral">
+                        <div class="home__foto">
+                            <img src="./assets/img/perfil.jpg" alt="Foto de perfil"> 
+                        </div>
+                        <ul class="home__contactos">
+                            <li>
+                                <a href="https://www.linkedin.com/in/nicolas-castro-615975326/" target="_blank" class="home__link-social" title="LinkedIn">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/mncrmn2009" target="_blank" class="home__link-social" title="GitHub">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="assets/docs/CV-Castro-Portfolio.pdf" download="CV-Castro-Portfolio.pdf" class="home__link-social" title="Descargar CV (PDF)">
+                                    <i class="fas fa-file-pdf" aria-label="Descargar CV"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <p class="home__texto">
+                    Estudiante y entusiasta de la Ciberseguridad, enfocado en seguridad de redes, análisis de vulnerabilidades y hacking ético. 
+                    En formación continua para desarrollarme profesionalmente en la seguridad informática.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="sobre-mi" class="sobre-mi">
+            <div class="sobre-mi__contenedor">
+                <div class="sobre-mi__texto">
+                    <h2 class="sobre-mi__titulo">Sobre mí</h2>
+                    <p>Soy un apasionado por los juegos online y descubrí la ciberseguridad a través de mi carrera Licenciatura en Criminalística, lo que me inspiró a combinar ambas pasiones.
+                        Teniendo como objetivo aprender cómo proteger los entornos digitales y aplicar conocimientos 
+                        interdisciplinarios para enfrentar desafíos reales. 
+                        Me gusta explorar y comprender tanto la tecnología como el factor humano detrás de la seguridad informática.</p>
+                    <h3 class="sobre-mi__subtitulo">Habilidades clave</h3>
+                    <ul class="sobre-mi__habilidades">
+                        <li>Python & SQL</li>
+                        <li>Java & JavaScript</li>
+                        <li>Redes & APIs</li>
+                        <li>Git/GitHub & Scrum</li>
+                        <li>Inglés técnico</li>
+                    </ul>
+                </div>
+        
+                <div class="sobre-mi__imagen">
+                    <img src="./assets/img/foto-apoyo.png" alt="Foto animada del perfil">
+                    <p class="sobre-mi__leyenda">Combino curiosidad y compromiso para construir seguridad.</p>
+                </div>
+            </div>
+        </section>
+        <section id="cursos">
+            <h2>Cursos</h2>
+            <div class="cursos__contenedor">
+                <article class="cursos__item">
+                    <img src="./assets/img/Introduction To Cybersecurity.png" alt="Insignia del curso Introducción a la Ciberseguridad de Cisco">
+                    <h3 class="cursos__titulo">Introducción a la Ciberseguridad</h3>
+                    <h4 class="cursos__institucion">Cisco Networking Academy</h4>
+                    <p class="cursos__descripcion">Fundamentos de ciberseguridad, principales amenazas y medidas de protección digital en entornos personales y profesionales.</p>
+                </article>
+                <article class="cursos__item">
+                    <img src="./assets/img/Networking Basics.png" alt="Insignia del curso Fundamentos de Redes de Cisco">
+                    <h3 class="cursos__titulo">Fundamentos de Redes (Networking Basics)</h3>
+                    <h4 class="cursos__institucion">Cisco Networking Academy</h4>
+                    <p class="cursos__descripcion">Introducción a los principios de redes, protocolos, direccionamiento IP y resolución de problemas. Base técnica esencial para el trabajo en infraestructura y conectividad.</p>
+                </article>
+                <article class="cursos__item">
+                    <img src="./assets/img/CyberOps Associate.png" alt="Insignia del curso Asociado en Operaciones de Ciberseguridad de Cisco">
+                    <h3 class="cursos__titulo">Asociado en Operaciones de Ciberseguridad (CyberOps Associate)</h3>
+                    <h4 class="cursos__institucion">Cisco Networking Academy</h4>
+                    <p class="cursos__descripcion">Entrenamiento en detección, análisis y respuesta ante incidentes de seguridad. Enfoque en monitoreo de redes, gestión de eventos y procedimientos de operación en Centros de Operaciones de Seguridad (SOC).</p>
+                </article>
+                <article class="cursos__item">
+                    <img src="./assets/img/Junior Cybersecurity Analyst Career Path.png" alt="Insignia de la Ruta Profesional Analista Junior en Ciberseguridad de Cisco">
+                    <h3 class="cursos__titulo">Ruta Profesiona: Analista Junior en Ciberseguridad</h3>
+                    <h4 class="cursos__institucion">Cisco Networking Academy</h4>
+                    <p class="cursos__descripcion">Trayectoria integral orientada a la preparación como Analista Junior de Ciberseguridad. Formación en redes, análisis de incidentes, respuesta ante amenazas y monitoreo de sistemas.</p>
+                </article>
+                <article class="cursos__item">
+                    <img src="./assets/img/HackeMentor.jpg" alt="Logo de Hacker Mentor para el curso de Ciberseguridad y Ethical Hacking">
+                    <h3 class="cursos__titulo">Ciberseguridad y Ethical Hacking</h3>
+                    <h4 class="cursos__institucion">Hacker Mentor</h4>
+                    <p class="cursos__descripcion">Adquirí conocimientos prácticos en seguridad informática, análisis de vulnerabilidades y pruebas de penetración éticas. Formación en reconocimiento, explotación controlada y mitigación de riesgos aplicando buenas prácticas de hacking ético.</p>
+                </article>
+                <article class="cursos__item">
+                    <img src="./assets/img/InterCrim2.png" alt="Logo de InterCrim para el curso El valor de la Evidencia Digital">
+                    <h3 class="cursos__titulo">El valor de la Evidencia Digital</h3>
+                    <h4 class="cursos__institucion">InterCrim</h4>
+                    <p class="cursos__descripcion">Formación sobre el manejo de evidencia digital en el ámbito judicial. Enfoque en cadena de custodia, análisis forense y validez de la evidencia en investigaciones informáticas.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="titulos" class="titulos">
+            <h2 class="titulos__titulo-seccion">Títulos</h2>
+            <div>
+                <article class="titulos__item">
+                    <img src="./assets/img/logo-uda.png" alt="Logo de la Universidad del Aconcagua">
+                    <h3 class="titulos__titulo">Técnico Universitario en <br>Documentología</h3>
+                    <h4 class="titulos__institucion">Universidad del Aconcagua</h4>
+                    <p class="titulos__descripcion">Especialización en el análisis exhaustivo de documentos, manuscritos, firmas y sellos para determinar su autenticidad. Adquisición de competencias periciales en el área forense.</p>
+                </article>
+        
+                <article class="titulos__item">
+                    <img src="./assets/img/logo-uda.png" alt="Logo de la Universidad del Aconcagua">
+                    <h3 class="titulos__titulo">Técnico Universitario en <br>Accidentología Vial</h3>
+                    <h4 class="titulos__institucion">Universidad del Aconcagua</h4>
+                    <p class="titulos__descripcion">Formación en la reconstrucción técnica de siniestros viales, análisis de trayectorias, cálculo de velocidades y elaboración de informes periciales para causas judiciales.</p>
+                </article>
+            </div>
+        </section>
+        <section id="experiencia" class="experiencia">
+            <h2 class="experiencia__titulo-seccion">Experiencia Laboral</h2>
+            <div class="experiencia__timeline-contenedor">
+                <article class="experiencia__item">
+                    <div class="experiencia__fecha">
+                        <h4>2022 - Actualidad</h4>
+                    </div>
+                    <div class="experiencia__detalle">
+                        <h3 class="experiencia__cargo">Auxiliar de Operaciones y Seguridad</h3>
+                        <p class="experiencia__empresa">XLIMITED S.A.S</p>
+                        <ul class="experiencia__tareas">
+                            <li><strong>Comunicación y Presentación en Público:</strong> Responsable de explicar reglas de seguridad y protocolos a grupos grandes de clientes, demostrando la capacidad de <b>transmitir información crítica con claridad y autoridad</b></li>
+                            <li><strong>Trabajo en Equipo y Coordinación:</strong>Colaboración directa con el equipo para la supervisión y mantenimiento de la seguridad de las instalaciones, demostrando <b>coordinación efectiva</b> para alcanzar un objetivo común (seguridad total).</li>
+                            <li><strong>Gestión del Tiempo y Presión:</strong> Manejo de la preparación de alimentos para eventos de cumpleaños con plazos fijos, lo que exigió <b>alta organización, planificación y rendimiento bajo presión</b>, habilidades esenciales en el desarrollo ágil.</li>
+                            <li><strong>Foco en el Usuario (Seguridad y Reglas):</strong> Aplicación constante de normas y protocolos para <b>mitigar riesgos</b> (lesiones), lo que se traduce en una mentalidad orientada a la <b>prevención de errores</b> y la <b>calidad en el servicio</b>.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacto" class="contacto">
+    <div class="contacto__contenedor">
+        <h2 class="contacto__titulo">Contactame</h2>
+        <p class="contacto__llamada">Estoy disponible para nuevos desafíos y oportunidades. ¡Déjame un mensaje y te responderé a la brevedad!</p>
+
+        <form action="https://formspree.io/f/movyqvpl" method="POST" class="contacto__formulario">
+            
+            <div class="contacto__grupo">
+                <label for="nombre" class="contacto__label">Nombre</label>
+                <input type="text" id="nombre" name="nombre" class="contacto__input" required>
+            </div>
+            
+            <div class="contacto__grupo">
+                <label for="email" class="contacto__label">Email</label>
+                <input type="email" id="email" name="email" class="contacto__input" required>
+            </div>
+            
+            <div class="contacto__grupo">
+                <label for="mensaje" class="contacto__label">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="6" class="contacto__textarea" required></textarea>
+            </div>
+
+            <button type="submit" class="contacto__boton">Enviar Mensaje</button>
+        </form>
+    </div>
+</section>
+    </main>
+    
+    <footer class="footer">
+    <div class="footer__contenedor">
+        <div class="footer__info">
+        <p class="footer__texto">Desarrollado y Diseñado por Marcos Nicolás Castro</p>
+        <p class="footer__copyright">© 2025. Todos los derechos reservados.</p>
+        </div>
+        <div class="footer__enlaces-sociales">
+            <a href="https://www.linkedin.com/in/nicolas-castro-615975326/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/mncrmn2009" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="assets/docs/CV-Castro-Portfolio.pdf" download="CV-Castro-Portfolio.pdf" title="Descargar CV (PDF)"><i class="fas fa-file-pdf" aria-label="Descargar CV"></i></a>
+        </div>
+    </div>
+</footer>
+    <script src="./scripts/main.js"></script>
+</body>
+</html>

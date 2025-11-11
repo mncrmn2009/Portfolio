@@ -1,0 +1,840 @@
+/* ===== Reset básico ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  /* ===== Paleta principal ===== */
+  --color-primario: #3598c2;
+  --color-secundario: #1f5470;
+  --color-acento: #368aaf;
+  /* ===== Fondos ===== */
+  --color-fondo: #101822;
+  --color-fondo-secundario: #1e394c;
+  --color-fondo-acento: #0e2132;
+  /* ===== Texto ===== */
+  --color-texto: #f5f5f5;
+  --color-texto-home: #aab2bf;
+  --color-texto-secundario: #6a727b;
+  /* ===== Apoyos ===== */
+  --color-alt: #2e708f;
+  --color-neutro: #474e58;
+}
+/* Aplicar el color de fondo y el color de texto principal a todo el body */
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: 'Roboto Mono', monospace; /* Usando la fuente que definiste en el HTML */
+    line-height: 1.6;
+    scroll-behavior: smooth; /* Para un desplazamiento suave al hacer clic en los enlaces del header */
+    margin-bottom: 50px; /* Igual a la altura de .footer */
+}
+/* Estilos para enlaces (a) */
+a {
+    color: var(--color-texto); /* Color del texto para enlaces por defecto */
+    text-decoration: none; /* Quitar el subrayado por defecto */
+    transition: color 0.3s ease; /* Transición suave para el efecto hover */
+}
+a:hover {
+    color: var(--color-primario); /* Usar el color primario al pasar el ratón */
+}
+/* Estilos para encabezados (h1, h2, h3, etc.) */
+h1, h2, h3 {
+    color: var(--color-primario); /* O podrías usar --color-acento si lo prefieres */
+    margin-bottom: 0.5em;
+}
+/* Estilos para contenedores de sección */
+section {
+    padding: 60px 20px; /* Relleno superior/inferior para las secciones */
+    margin-bottom: 20px; /* Separación entre secciones */
+    min-height: 100vh; /* Para que cada sección ocupe al menos la altura de la vista (opcional, ayuda al desarrollo) */
+}
+/* =================================== */
+/* SECCIÓN HOME (PORTADA)    */
+/* =================================== */
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center; /* Alineación para el título/subtítulo */
+    /* Ocupa casi toda la altura visible, restando la altura del header (ajusta 70px si tu header es diferente) */
+    min-height: calc(100vh - 70px); 
+    padding-top: 0;
+    padding-bottom: 0; /* Ya que estamos usando min-height */
+}
+.home__contenido {
+    max-width: 1000px; /* Ancho máximo para el layout de dos columnas */
+    padding: 20px;
+    text-align: left; /* Alineamos el texto dentro del contenido principal a la izquierda */
+    margin: 0 auto;
+}
+.home__titulo {
+    font-size: 3em;
+    margin-bottom: 0.2em;
+    color: var(--color-acento);
+}
+.home__subtitulo {
+    font-size: 1.5em;
+    color: var(--color-primario);
+    margin-bottom: 1em;
+}
+/* ⬅️ CONTENEDOR PRINCIPAL: Flexbox para Foto/Links vs. Texto ➡️ */
+.home__layout-principal {
+    display: flex;
+    align-items: flex-start; /* Alinear los ítems en la parte superior */
+    gap: 50px; /* Espacio entre las dos columnas */
+    margin-top: 30px;
+}
+/* Columna Lateral (Izquierda: Foto + Links) */
+.home__lateral {
+    flex-basis: 35%; /* La columna lateral ocupará el 35% del ancho */
+    text-align: center; /* Centrar la foto y los contactos dentro de esta columna */
+}
+/* Estilo de la imagen de perfil (¡Asegura el tamaño aquí!) */
+.home__foto img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%; /* Foto redonda */
+    object-fit: cover;
+    border: 5px solid var(--color-secundario);
+    margin-bottom: 1.5em; 
+}
+/* Links de Contacto (MODIFICADO) */
+.home__contactos {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Aumentamos el espacio entre los íconos */
+    
+    /* 💥 CAMBIO CLAVE: Los ponemos en fila (uno al lado del otro) 💥 */
+    flex-direction: row; 
+    padding: 0;
+}
+.home__contactos li {
+    /* Quitamos el ancho fijo, ya no es necesario */
+    width: auto; 
+    margin: 0;
+}
+.home__link-social { /* Usamos la nueva clase en el <a> */
+    /* Quitamos el relleno de botón que ya no queremos */
+    padding: 0; 
+    border: none;
+    /* 💥 Damos tamaño al ícono 💥 */
+    font-size: 2.5em; /* Tamaño grande para el ícono */
+    color: var(--color-primario);
+    transition: color 0.3s ease;
+}
+.home__link-social:hover {
+    /* Mantenemos el color primario, pero le damos el color de acento al pasar el ratón */
+    color: var(--color-acento); 
+    background-color: transparent; /* Aseguramos que no tenga fondo */
+}
+/* Columna de Texto (Derecha: Breve Introducción) */
+.home__texto {
+    flex-basis: 65%; /* El texto ocupará el 65% restante del ancho */
+    font-size: 1.2em;
+    padding-top: 20px; /* Alineamos el texto verticalmente */
+    color: var(--color-texto-home);
+    line-height: 1.8;
+}
+/* =================================== */
+/* RESPONSIVIDAD HOME        */
+/* =================================== */
+@media (max-width: 768px) {
+    .home__titulo {
+        font-size: 2.5em;
+    }
+    .home__layout-principal {
+        /* Hacemos que la disposición sea vertical */
+        flex-direction: column;
+        align-items: center; /* Centramos los elementos */
+        gap: 30px;
+    }
+    /* Permitimos que las columnas ocupen el 100% del ancho para apilarse */
+    .home__lateral,
+    .home__texto {
+        flex-basis: 100%;
+        width: 100%;
+        padding-top: 0;
+    }
+    /* Centramos el texto introductorio en el móvil */
+    .home__texto {
+        text-align: center;
+        font-size: 1.1em;
+    }
+}
+/* =================================== */
+/* HEADER        */
+/* =================================== */
+.header {
+    /* Fondo oscuro usando tu variable */
+    background-color: var(--color-fondo-acento); 
+    padding: 15px 50px;
+    /* Hacemos que la barra se quede fija en la parte superior */
+    position: sticky; 
+    top: 0;
+    /* Asegura que esté por encima de cualquier otro contenido */
+    z-index: 1000; 
+    /* Sombra sutil para darle profundidad */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); 
+    /* 💥 NUEVO: Usamos Flexbox para centrar el nav 💥 */
+    display: flex;
+    justify-content: center;
+}
+.header__nav {
+    max-width: 1200px; 
+    margin: 0 auto;
+    width: 100%; /* Ocupa el 100% del ancho del contenedor */
+    /* 💥 NUEVO: Flexbox para alinear los ítems dentro del nav 💥 */
+    display: flex;
+    justify-content: flex-end; /* Alinea los elementos (botón/lista) a la derecha */
+}
+.header__lista {
+    list-style: none; /* Elimina los puntos de la lista */
+    display: flex;
+    justify-content: center; /* Centra los elementos de la navegación */
+    gap: 30px; /* Espacio entre cada enlace */ 
+    margin: 0;
+    padding: 0;
+}
+.header__item {
+    margin: 0;/* Puedes usar esto si necesitas ajustar el margen de los ítems individuales */
+}
+.header__link {
+    /* Color de texto principal */
+    color: var(--color-texto); 
+    text-transform: uppercase;
+    font-weight: 400;
+    padding: 10px 15px;
+    /* Transición suave para el efecto hover */
+    transition: color 0.3s ease, border-bottom 0.3s ease; 
+}
+.header__link:hover {
+    /* Color primario al pasar el ratón */
+    color: var(--color-primario); 
+    
+    /* Línea inferior de acento */
+    border-bottom: 2px solid var(--color-acento); 
+}
+/* Estilo base para el botón de hamburguesa */
+.header__menu-toggle {
+    display: none; /* Por defecto, oculto en escritorio */
+    background: transparent;
+    border: none;
+    color: var(--color-primario);
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001; /* Asegura que esté por encima de la lista cuando se abre */
+}
+/* Media Query para pantallas pequeñas (ej. teléfonos móviles) */
+@media (max-width: 691px) {
+    .header {
+        padding: 10px 20px;
+        /* Usamos flexbox para posicionar el botón y el título/logo si lo tuvieras */
+        display: flex;
+        justify-content: flex-end; /* Mover el botón a la derecha */
+    }
+    /* 💥 MOSTRAR BOTÓN 💥 */
+    .header__menu-toggle {
+        display: block; 
+    }
+    /* 💥 OCULTAR LA LISTA EN MÓVIL POR DEFECTO 💥 */
+    .header__lista {
+        display: none; 
+        /* Configuración para cuando el menú esté activo (posición y apariencia) */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh; /* Ocupa toda la altura de la vista */
+        background-color: var(--color-fondo-acento); 
+        flex-direction: column; /* Apilar los enlaces verticalmente */
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        z-index: 100;
+    }
+    /* Estilo para la clase que JavaScript agregará al menú activo */
+    .header__lista.activo {
+        display: flex; /* Muestra la lista cuando tiene la clase 'activo' */
+    }
+    .header__link {
+        font-size: 1.5em; /* Enlaces más grandes para móvil */
+    }
+}
+/* =================================== */
+/* SECCIÓN SOBRE MÍ          */
+/* =================================== */
+.sobre-mi {
+    /* Usamos el color de fondo secundario para diferenciarla del color principal del body */
+    background-color: var(--color-fondo-secundario); 
+    padding: 80px 40px;
+}
+.sobre-mi__contenedor {
+    /* Centrar el contenido y limitar el ancho */
+    max-width: 1200px; 
+    margin: 0 auto;
+    
+    /* Configuración de Flexbox para el layout de dos columnas */
+    display: flex;
+    gap: 60px; /* Espacio entre las dos columnas */
+    align-items: flex-start; /* Alinear arriba */
+}
+.sobre-mi__texto {
+    /* El texto ocupa dos tercios del espacio */
+    flex: 2; 
+}
+.sobre-mi__imagen {
+    /* La imagen ocupa un tercio del espacio */
+    flex: 1; 
+    text-align: center;
+}
+.sobre-mi__titulo {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: var(--color-primario);
+}
+.sobre-mi__texto p {
+    margin-bottom: 1em;
+    line-height: 1.8;
+}
+.sobre-mi__subtitulo {
+    font-size: 1.4em;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    color: var(--color-acento);
+}
+.sobre-mi__habilidades {
+    list-style: none;
+    padding-left: 0;
+}
+.sobre-mi__habilidades li {
+    padding: 5px 0;
+    color: var(--color-texto);
+    /* Puedes usar un ícono o un punto con el color primario */
+    padding-left: 25px;
+    position: relative;
+}
+.sobre-mi__habilidades li::before {
+    content: "•"; /* Símbolo de lista personalizado */
+    color: var(--color-primario);
+    font-size: 1.2em;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.sobre-mi__imagen img {
+    /* Asegurar que la imagen sea responsiva dentro de su columna */
+    width: 100%; 
+    height: auto;
+    border-radius: 50%; /* Esto la hará perfectamente redonda */
+    /* Si la imagen no es cuadrada, necesitarás object-fit para que no se vea estirada */
+    object-fit: cover; 
+    aspect-ratio: 1 / 1; /* Esto forzará la imagen a ser cuadrada para el borde redondo */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+.sobre-mi__leyenda {
+    margin-top: 15px;
+    font-style: italic;
+    color: var(--color-texto-secundario);
+}
+/* =================================== */
+/* RESPONSIVIDAD (MÓVIL)     */
+/* =================================== */
+@media (max-width: 992px) {
+    .sobre-mi__contenedor {
+        /* En pantallas pequeñas, apilamos las columnas (Texto arriba, Imagen abajo) */
+        flex-direction: column;
+        gap: 40px;
+    }
+    /* Ambos elementos ocupan el 100% del ancho disponible */
+    .sobre-mi__texto,
+    .sobre-mi__imagen {
+        flex: 1;
+        width: 100%;
+        text-align: left; /* El texto debe seguir alineado a la izquierda */
+    }
+    .sobre-mi__imagen {
+        /* Centramos la imagen para móviles y reducimos su tamaño, como indica tu plan */
+        max-width: 300px; 
+        margin: 0 auto; 
+    }
+}
+/* =================================== */
+/* SECCIÓN CURSOS            */
+/* =================================== */
+#cursos {
+    padding: 80px 40px;
+    background-color: var(--color-fondo);
+    text-align: center; /* Centrar el título de la sección */
+}
+#cursos h2 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: var(--color-primario);
+}
+.cursos__contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* 💥 CSS GRID para las tarjetas 💥 */
+    display: grid;
+    /* Define 3 columnas de igual ancho para escritorio (la magia de Grid) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* Espacio entre las tarjetas */
+    gap: 30px; 
+}
+/* Estilos para cada tarjeta (curso) */
+.cursos__item {
+    background-color: var(--color-fondo-acento); /* Un fondo más oscuro para la tarjeta */
+    padding: 20px;
+    border-radius: 8px;
+    /* Sombra para que la tarjeta flote ligeramente */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+    /* Pequeño efecto de elevación al pasar el ratón */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Garantiza que los elementos internos (títulos) no se salgan */
+    overflow: hidden; 
+}
+.cursos__item:hover {
+    transform: translateY(-5px); /* Eleva la tarjeta */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.7); /* Sombra más fuerte */
+}
+.cursos__item img {
+    /* Estilo para el logo o certificado del curso */
+    width: 100%; 
+    max-height: 150px;
+    object-fit: contain; /* Ajusta la imagen dentro del contenedor sin recortarla */
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+.cursos__titulo {
+    font-size: 1.2em;
+    color: var(--color-acento);
+    margin-bottom: 10px;
+}
+.cursos__descripcion {
+    font-size: 0.9em;
+    color: var(--color-texto-secundario);
+}
+/* =================================== */
+/* SECCIÓN TÍTULOS           */
+/* =================================== */
+.titulos {
+    padding: 80px 40px;
+    background-color: var(--color-fondo-secundario); /* Alternamos el color de fondo */
+    text-align: center;
+}
+.titulos h2 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: var(--color-primario);
+}
+.titulos > div { 
+    /* El div contenedor directo dentro de #titulos tiene la misma configuración de Grid */
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    /* Aquí definimos 2 columnas fijas, ya que solo tienes 2 títulos */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+    gap: 30px;
+    justify-content: center; /* Centrar el grid si hay pocos ítems */
+}
+/* Reutilizamos los estilos de las tarjetas de Cursos, ¡gracias a BEM! */
+.titulos__item {
+    /* Simplemente aplicamos los estilos de la tarjeta que ya definimos para cursos */
+    background-color: var(--color-fondo-acento);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+.titulos__item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.7);
+}
+.titulos__item img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+.titulos__titulo {
+    font-size: 1.2em;
+    color: var(--color-acento);
+    margin-bottom: 10px;
+}
+.titulos__descripcion {
+    font-size: 0.9em;
+    color: var(--color-texto-secundario);
+}
+/* Media Query específica para que los 2 títulos se apilen en móvil */
+@media (max-width: 900px) {
+    .titulos > div {
+        /* En móvil, solo queremos 1 columna */
+        grid-template-columns: 1fr;
+    }
+}
+/* =================================== */
+/* SECCIÓN EXPERIENCIA (TIMELINE) */
+/* =================================== */
+.experiencia {
+    padding: 80px 40px;
+    background-color: var(--color-fondo);
+}
+.experiencia__titulo-seccion {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--color-primario);
+}
+.experiencia__timeline-contenedor {
+    max-width: 1000px;
+    margin: 0 auto;
+    /* Configuración para la línea de tiempo */
+    position: relative;
+    padding-left: 30px; /* Espacio para la línea vertical */
+}
+/* 💥 CREACIÓN DE LA LÍNEA VERTICAL 💥 */
+.experiencia__timeline-contenedor::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10px; /* Posición de la línea (ajustar para centrar el nodo) */
+    width: 3px;
+    height: 100%;
+    background: var(--color-neutro); /* Color de la línea */
+}
+/* Estilo para cada ítem de experiencia */
+.experiencia__item {
+    display: flex;
+    margin-bottom: 40px;
+    position: relative;
+    padding-left: 40px; /* Espacio para el nodo y la línea */
+}
+.experiencia__tareas {
+    margin-top: 10px;
+    padding-left: 20px;
+    list-style: disc;
+    color: var(--color-texto-secundario);
+    /* 💥 NUEVO ESTILO: Da más peso al texto de la lista 💥 */
+    font-weight: 500; 
+}
+/* 💥 CREACIÓN DEL NODO (CÍRCULO) 💥 */
+.experiencia__item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px; /* Alineado con la parte superior de la fecha */
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primario); /* Color del círculo */
+    border: 3px solid var(--color-fondo); /* Borde para que destaque del fondo */
+    z-index: 10;
+}
+.experiencia__fecha {
+    /* Ocupa una columna (Fecha) */
+    flex-shrink: 0; /* Evita que se encoja */
+    width: 150px;
+    padding-right: 20px;
+    text-align: right;
+    color: var(--color-texto-secundario);
+}
+.experiencia__fecha h4 {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--color-acento);
+    margin: 0;
+}
+.experiencia__detalle {
+    /* Ocupa la otra columna (Detalle) */
+    flex-grow: 1; 
+    background-color: var(--color-fondo-secundario);
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.experiencia__cargo {
+    font-size: 1.3em;
+    color: var(--color-primario);
+    margin-bottom: 5px;
+}
+.experiencia__empresa {
+    font-style: italic;
+    color: var(--color-texto);
+    margin-bottom: 10px;
+}
+.experiencia__tareas {
+    margin-top: 10px;
+    padding-left: 20px;
+    list-style: disc;
+    color: var(--color-texto-secundario);
+}
+/* =================================== */
+/* RESPONSIVIDAD (MÓVIL)     */
+/* =================================== */
+@media (max-width: 768px) {
+    .experiencia__item {
+        /* Desactivamos Flexbox en móvil y apilamos la fecha y el detalle */
+        flex-direction: column; 
+        padding-left: 0;
+    }
+    /* Movemos el timeline y el nodo a la izquierda del item */
+    .experiencia__timeline-contenedor {
+        padding-left: 20px; /* Menos espacio */
+    }
+    .experiencia__item::before {
+        /* Aseguramos que el nodo se quede a la izquierda, pegado a la línea */
+        left: -10px; 
+    }
+    .experiencia__fecha {
+        /* Alineamos la fecha a la izquierda y le damos un margen inferior */
+        width: 100%;
+        text-align: left;
+        margin-bottom: 5px;
+        padding-right: 0;
+    }
+    .experiencia__detalle {
+        /* El detalle ocupa todo el ancho */
+        width: 100%;
+        /* Quitamos el fondo para que la fecha quede mejor */
+        background-color: transparent; 
+        box-shadow: none;
+        padding: 0;
+    }
+    .experiencia__cargo {
+        /* Damos un borde al cargo para separarlo mejor */
+        border-bottom: 1px solid var(--color-neutro);
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+    }
+}
+/* =================================== */
+/* SECCIÓN CONTACTO          */
+/* =================================== */
+.contacto {
+    padding: 80px 40px;
+    background-color: var(--color-fondo-secundario); /* Alternamos el fondo */
+    text-align: center;
+}
+.contacto__contenedor {
+    max-width: 700px; /* Ancho más reducido para centrar el formulario */
+    margin: 0 auto;
+}
+.contacto__titulo {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: var(--color-primario);
+}
+.contacto__llamada {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: var(--color-texto);
+}
+.contacto__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: left;
+    padding: 20px;
+    background-color: var(--color-fondo-acento); /* Un fondo más oscuro para el formulario */
+    border-radius: 8px;
+}
+.contacto__grupo {
+    display: flex;
+    flex-direction: column;
+}
+.contacto__label {
+    font-size: 1em;
+    margin-bottom: 5px;
+    color: var(--color-acento);
+    font-weight: bold;
+}
+.contacto__input,
+.contacto__textarea {
+    padding: 12px;
+    border: 1px solid var(--color-secundario);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1em;
+    
+    /* Colores del campo de texto */
+    background-color: var(--color-fondo); 
+    color: var(--color-texto); 
+    
+    /* Estilo del foco */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.contacto__input:focus,
+.contacto__textarea:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(53, 152, 194, 0.5); /* Usando var(--color-primario) con opacidad */
+}
+/* Estilo para el botón de enviar */
+.contacto__boton {
+    background-color: var(--color-primario);
+    color: var(--color-fondo); /* Texto oscuro sobre color primario */
+    border: none;
+    padding: 15px 25px;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 10px;
+}
+.contacto__boton:hover {
+    background-color: var(--color-secundario); /* Color más oscuro al pasar el ratón */
+    transform: translateY(-2px); /* Pequeño efecto de elevación */
+}
+/* =================================== */
+/* FOOTER (STICKY Y DELGADO) */
+/* =================================== */
+.footer {
+    /* 💥 Estilo Sticky 💥 */
+    position: fixed; 
+    bottom: 0;
+    left: 0;
+    width: 100%; /* Ocupa todo el ancho */
+    
+    /* Diseño Delgado */
+    height: 50px; /* 💥 ALTURA: Hazlo delgado 💥 */
+    padding: 0 40px; /* Padding solo horizontal, la altura ya está dada por height */
+    
+    background-color: var(--color-fondo-acento); 
+    color: var(--color-texto-secundario);
+    z-index: 999; /* Para que quede debajo del Header/Menú, pero visible */
+    
+    /* Centrado del contenido */
+    display: flex;
+    align-items: center; /* Centra el contenido verticalmente */
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.4); /* Sombra para destacarse */
+}
+.footer__contenedor {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    
+    /* 💥 Flexbox para Íconos a la Derecha 💥 */
+    display: flex;
+    justify-content: space-between; /* Empuja info a la izquierda e íconos a la derecha */
+    align-items: center;
+}
+.footer__info {
+    /* Contenedor de texto (izquierda) */
+    display: flex;
+    gap: 15px; /* Espacio entre el texto y el copyright */
+    font-size: 0.9em;
+}
+.footer__copyright {
+    color: var(--color-neutro);
+}
+/* 💥 Estilos de Íconos Sociales (Derecha) 💥 */
+.footer__enlaces-sociales {
+    display: flex;
+    gap: 25px; /* Espacio entre los íconos */
+}
+.footer__enlaces-sociales a {
+    color: var(--color-texto-secundario);
+    text-decoration: none;
+    font-size: 1.3em; /* Tamaño visible para los íconos */
+    transition: color 0.3s ease;
+}
+.footer__enlaces-sociales a:hover {
+    color: var(--color-primario);
+}
+/* =================================== */
+/* SECCIÓN CURSOS (Ajuste para Institución) */
+/* =================================== */
+/* ... (Estilos existentes de .cursos__item, .cursos__item img, etc.) ... */
+/* Estilo para la Institución */
+.cursos__intitucion {
+    font-size: 0.95em;
+    font-weight: 400; /* Menos negrita que el título */
+    color: var(--color-texto-secundario); /* Color más sutil */
+    margin-top: -5px; /* Para acercarlo al título */
+    margin-bottom: 15px; /* Separación de la descripción */
+    
+    /* Pequeña línea divisoria opcional */
+    border-bottom: 1px solid var(--color-fondo); 
+    padding-bottom: 5px;
+    display: block; /* Asegura que la línea abarque todo el ancho */
+}
+
+/* =================================== */
+/* SECCIÓN TÍTULOS           */
+/* =================================== */
+
+.titulos {
+    padding: 80px 40px;
+    background-color: var(--color-fondo-secundario); /* Alternamos el color de fondo */
+    text-align: center;
+}
+.titulos__titulo-seccion { /* Nuevo nombre de clase para el título principal */
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: var(--color-primario);
+}
+.titulos > div { 
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    
+    /* 💥 GRID: Define 2 columnas de buen tamaño para escritorio 💥 */
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); 
+    gap: 30px;
+    justify-content: center; /* Centrar el grid si el ancho total es menor que 1200px */
+}
+/* Reutilización de estilos de tarjeta de Cursos */
+.titulos__item {
+    background-color: var(--color-fondo-acento);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+.titulos__item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.7);
+}
+.titulos__item img {
+    /* Logo de la UDA */
+    width: 100%;
+    max-height: 100px; /* Un poco más pequeño que en Cursos */
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+.titulos__titulo {
+    font-size: 1.4em; /* Ligeramente más grande que en Cursos */
+    color: var(--color-primario);
+    margin-bottom: 5px;
+}
+/* 💥 Aplicamos el estilo de la institución que creamos antes 💥 */
+.titulos__institucion { 
+    font-size: 0.95em;
+    font-weight: 400;
+    color: var(--color-texto-secundario); 
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--color-fondo); 
+    padding-bottom: 5px;
+    display: block; 
+}
+.titulos__descripcion {
+    font-size: 0.95em;
+    color: var(--color-texto);
+}
+/* Media Query para que se apilen en móvil */
+@media (max-width: 900px) {
+    .titulos > div {
+        grid-template-columns: 1fr;
+    }
+}

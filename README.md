@@ -4,7 +4,7 @@
 
 Este es un portafolio web personal profesional desarrollado como proyecto parcial para la materia Programacion III.
 
-El objetivo principal fue crear una experiencia de usuario moderna, legible y totalmente **adaptativa** (Responsive Design), utilizando las mejores prácticas de **HTML5 y CSS3**. El diseño se centró en la simplicidad y la navegación fluida para exponer mi experiencia, educación y habilidades de manera clara.
+El objetivo principal fue crear una experiencia de usuario moderna, legible y totalmente **adaptativa** (Diseño responsivo), utilizando las mejores prácticas de **HTML y CSS**. El diseño se centró en la simplicidad y la navegación fluida para exponer mi experiencia, educación y habilidades de manera clara.
 
 ## Características Principales y Soluciones Técnicas
 
@@ -44,7 +44,7 @@ No se requiere ningún paso de instalación o dependencia.
 2.  Abre el archivo **`index.html`** directamente en tu navegador web.
 
 ## Estructura del Proyecto
-
+```
 |-- index.html # Estructura principal del portafolio. 
 |-- README.md # Este archivo de documentación. 
 |-- assets/ 
@@ -58,11 +58,11 @@ No se requiere ningún paso de instalación o dependencia.
 | |-- main.js # Archivo javaScript para la funcionalidades.
 |-- styles
 | |-- main.css # Contiene el 100% de los estilos y media queries. 
-
+```
 
 ## Enlace de Demostración
 
-Puedes ver el portafolio en línea aquí:
+Puedes ver el portafolio en línea aquí: https://mncrmn2009.github.io/Portfolio/
 
 ---
 *Desarrollado por: Marcos Nicolás Castro - https://github.com/mncrmn2009*

@@ -683,3 +683,10 @@ section h2 {
         margin-bottom: 80px;
     }
 }
+
+.titulos__icono {
+    display: block;
+    font-size: 3em;
+    color: var(--color-primario);
+    margin-bottom: 15px;
+}
